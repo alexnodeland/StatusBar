@@ -44,7 +44,7 @@ PLATFORM_DIR="${XCODE_DEV}/Platforms/MacOSX.platform/Developer"
 SDK_PATH="$(xcrun --show-sdk-path)"
 
 # Compile as test bundle
-swiftc \
+xcrun swiftc \
     "${SOURCE_FILES[@]}" \
     "${TEST_FILES[@]}" \
     -framework SwiftUI \

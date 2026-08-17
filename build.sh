@@ -91,13 +91,13 @@ if [ "$RELEASE" = true ]; then
 
     # Compile arm64
     echo "  Compiling arm64..."
-    swiftc "${SWIFT_FLAGS[@]}" \
+    xcrun swiftc "${SWIFT_FLAGS[@]}" \
         -target arm64-apple-macosx26.0 \
         -o "${BUILD_DIR}/${APP_NAME}-arm64"
 
     # Compile x86_64
     echo "  Compiling x86_64..."
-    swiftc "${SWIFT_FLAGS[@]}" \
+    xcrun swiftc "${SWIFT_FLAGS[@]}" \
         -target x86_64-apple-macosx26.0 \
         -o "${BUILD_DIR}/${APP_NAME}-x86_64"
 
@@ -112,7 +112,7 @@ if [ "$RELEASE" = true ]; then
     rm "${BUILD_DIR}/${APP_NAME}-arm64" "${BUILD_DIR}/${APP_NAME}-x86_64"
 else
     # Dev build — arm64 only (fast)
-    swiftc "${SWIFT_FLAGS[@]}" \
+    xcrun swiftc "${SWIFT_FLAGS[@]}" \
         -target arm64-apple-macosx26.0 \
         -o "${MACOS}/${APP_NAME}"
 fi
@@ -134,15 +134,15 @@ CLI_SOURCES=(
 )
 echo "🔧 Building statusbar CLI..."
 if [ "$RELEASE" = true ]; then
-    swiftc -O -parse-as-library "${CLI_SOURCES[@]}" \
+    xcrun swiftc -O -parse-as-library "${CLI_SOURCES[@]}" \
         -target arm64-apple-macosx26.0 -o "${BUILD_DIR}/cli-arm64"
-    swiftc -O -parse-as-library "${CLI_SOURCES[@]}" \
+    xcrun swiftc -O -parse-as-library "${CLI_SOURCES[@]}" \
         -target x86_64-apple-macosx26.0 -o "${BUILD_DIR}/cli-x86_64"
     lipo -create "${BUILD_DIR}/cli-arm64" "${BUILD_DIR}/cli-x86_64" \
         -output "${MACOS}/statusbar-cli"
     rm "${BUILD_DIR}/cli-arm64" "${BUILD_DIR}/cli-x86_64"
 else
-    swiftc -O -parse-as-library "${CLI_SOURCES[@]}" \
+    xcrun swiftc -O -parse-as-library "${CLI_SOURCES[@]}" \
         -target arm64-apple-macosx26.0 -o "${MACOS}/statusbar-cli"
 fi
 
@@ -189,17 +189,17 @@ WIDGET_SOURCES=(
 echo "🧩 Building widget extension..."
 mkdir -p "${WIDGET_APPEX}/Contents/MacOS"
 if [ "$RELEASE" = true ]; then
-    swiftc -O -parse-as-library -application-extension "${WIDGET_SOURCES[@]}" \
+    xcrun swiftc -O -parse-as-library -application-extension "${WIDGET_SOURCES[@]}" \
         -framework WidgetKit -framework SwiftUI \
         -target arm64-apple-macosx26.0 -o "${BUILD_DIR}/widget-arm64"
-    swiftc -O -parse-as-library -application-extension "${WIDGET_SOURCES[@]}" \
+    xcrun swiftc -O -parse-as-library -application-extension "${WIDGET_SOURCES[@]}" \
         -framework WidgetKit -framework SwiftUI \
         -target x86_64-apple-macosx26.0 -o "${BUILD_DIR}/widget-x86_64"
     lipo -create "${BUILD_DIR}/widget-arm64" "${BUILD_DIR}/widget-x86_64" \
         -output "${WIDGET_APPEX}/Contents/MacOS/StatusBarWidget"
     rm "${BUILD_DIR}/widget-arm64" "${BUILD_DIR}/widget-x86_64"
 else
-    swiftc -O -parse-as-library -application-extension "${WIDGET_SOURCES[@]}" \
+    xcrun swiftc -O -parse-as-library -application-extension "${WIDGET_SOURCES[@]}" \
         -framework WidgetKit -framework SwiftUI \
         -target arm64-apple-macosx26.0 -o "${WIDGET_APPEX}/Contents/MacOS/StatusBarWidget"
 fi
